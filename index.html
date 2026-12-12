@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F2942" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>YA WAHAB ACCOUNTING | محاسبة يا وهاب</title>
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-light: #1B3F63;
+      --accent: #E88A3E;
+      --bg: #F3F6FA;
+      --white: #FFFFFF;
+      --text: #152232;
+      --muted: #607286;
+      --border: #DCE4EE;
+      --success: #16804A;
+      --danger: #C83A3A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 5rem;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: var(--white);
+      padding: 1rem 1rem 1.15rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 12px rgba(15, 41, 66, 0.18);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .brand h1 { font-size: 1.15rem; letter-spacing: 0.3px; }
+    .brand small { display: block; font-size: 0.78rem; opacity: 0.85; }
+
+    .branch-select {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .branch-select option { color: var(--text); background: var(--white); }
+
+    .nav-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+      position: sticky;
+      top: 64px;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.4rem 0.5rem;
+      gap: 0.35rem;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 1rem auto;
+      padding: 0 0.85rem;
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .demo-banner {
+      background: #E9F1FA;
+      border: 1px solid #C5D8EE;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.84rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.04);
+    }
+
+    .kpi-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-card strong {
+      font-size: 1.15rem;
+      color: var(--navy);
+      display: block;
+    }
+
+    .kpi-card.highlight {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .kpi-card.highlight span { color: rgba(255,255,255,0.8); }
+    .kpi-card.highlight strong { color: var(--white); }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #FAFBFD;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-accent { background: var(--accent); color: var(--white); }
+    .btn-outline { background: transparent; border: 1px solid var(--navy); color: var(--navy); padding: 0.45rem 0.8rem; min-height: 36px; font-size: 0.82rem; }
+    .btn-danger { background: #FDECEC; color: var(--danger); padding: 0.35rem 0.65rem; min-height: 32px; font-size: 0.8rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: right;
+      padding: 0.7rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #F4F7FB;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #E8F0FA;
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <h1>YA WAHAB ACCOUNTING</h1>
+        <small>نظام المحاسبة وإدارة الفروع • العملة: SDG</small>
+      </div>
+      <select id="globalBranchFilter" class="branch-select" onchange="renderAll()">
+        <option value="الكل">جميع الفروع</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="nav-btn active" onclick="switchTab('dashboard', this)">لوحة التحكم</button>
+      <button class="nav-btn" onclick="switchTab('inventory', this)">المخزون</button>
+      <button class="nav-btn" onclick="switchTab('sales', this)">المبيعات</button>
+      <button class="nav-btn" onclick="switchTab('purchases', this)">المشتريات</button>
+      <button class="nav-btn" onclick="switchTab('expenses', this)">المصروفات</button>
+      <button class="nav-btn" onclick="switchTab('branches', this)">الفروع</button>
+      <button class="nav-btn" onclick="switchTab('reports', this)">التقارير</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="demo-banner">
+      <span>بيانات البداية الحالية هي <strong>بيانات نموذجية تجريبية</strong> للتوضيح، وتُحفظ أي إضافة تقوم بها محلياً على هاتفك.</span>
+      <button class="btn btn-outline" onclick="resetDemoData()">استعادة البيانات النموذجية</button>
+    </div>
+
+    <section id="tab-dashboard" class="tab-section active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>إجمالي المبيعات</span>
+          <strong id="kpiSales">0 SDG</strong>
+        </div>
+        <div class="kpi-card">
+          <span>إجمالي المشتريات</span>
+          <strong id="kpiPurchases">0 SDG</strong>
+        </div>
+        <div class="kpi-card">
+          <span>إجمالي المصروفات</span>
+          <strong id="kpiExpenses">0 SDG</strong>
+        </div>
+        <div class="kpi-card highlight">
+          <span>الرصيد النقدي التقديري</span>
+          <strong id="kpiCash">0 SDG</strong>
+        </div>
+        <div class="kpi-card">
+          <span>قيمة المخزون الحالية</span>
+          <strong id="kpiInventory">0 SDG</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>آخر العمليات المسجلة</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>النوع</th>
+                <th>البيان</th>
+                <th>الفرع</th>
+                <th>المبلغ (SDG)</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody id="recentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-inventory" class="tab-section">
+      <div class="card">
+        <h2>إضافة صنف جديد للمخزون</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>اسم الصنف (ألواح / إنفرتر / بطارية)</label>
+            <input type="text" id="invName" placeholder="مثال: لوح شمسي 620 واط" />
+          </div>
+          <div class="field">
+            <label>الفرع</label>
+            <select id="invBranch" class="branch-input"></select>
+          </div>
+          <div class="field">
+            <label>الكمية المتوفرة</label>
+            <input type="number" id="invQty" min="0" value="10" />
+          </div>
+          <div class="field">
+            <label>سعر التكلفة للوحدة (SDG)</label>
+            <input type="number" id="invCost" min="0" value="250000" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addInventory()">حفظ في المخزون</button>
+      </div>
+
+      <div class="card">
+        <h2>قائمة المخزون الحالي</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الصنف</th>
+                <th>الفرع</th>
+                <th>الكمية</th>
+                <th>سعر الوحدة</th>
+                <th>إجمالي القيمة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-sales" class="tab-section">
+      <div class="card">
+        <h2>تسجيل فاتورة مبيعات</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>اسم العميل / الجهة</label>
+            <input type="text" id="saleClient" placeholder="مثال: عميل نقدي / مشروع سكني" />
+          </div>
+          <div class="field">
+            <label>الفرع</label>
+            <select id="saleBranch" class="branch-input"></select>
+          </div>
+          <div class="field">
+            <label>البيان</label>
+            <input type="text" id="saleDesc" placeholder="مثال: منظومة 5 كيلوواط" />
+          </div>
+          <div class="field">
+            <label>المبلغ (SDG)</label>
+            <input type="number" id="saleAmount" min="0" placeholder="0" />
+          </div>
+        </div>
+        <button class="btn btn-accent" onclick="addTransaction('sales')">إضافة عملية بيع</button>
+      </div>
+
+      <div class="card">
+        <h2>سجل المبيعات</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العميل</th>
+                <th>البيان</th>
+                <th>الفرع</th>
+                <th>المبلغ (SDG)</th>
+                <th>التاريخ</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="salesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-purchases" class="tab-section">
+      <div class="card">
+        <h2>تسجيل فاتورة مشتريات</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>المورد</label>
+            <input type="text" id="purSupplier" placeholder="مثال: مورد معدات طاقة" />
+          </div>
+          <div class="field">
+            <label>الفرع</label>
+            <select id="purBranch" class="branch-input"></select>
+          </div>
+          <div class="field">
+            <label>البيان</label>
+            <input type="text" id="purDesc" placeholder="مثال: بطاريات ليثيوم 48V" />
+          </div>
+          <div class="field">
+            <label>المبلغ (SDG)</label>
+            <input type="number" id="purAmount" min="0" placeholder="0" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addTransaction('purchases')">إضافة عملية شراء</button>
+      </div>
+
+      <div class="card">
+        <h2>سجل المشتريات</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المورد</th>
+                <th>البيان</th>
+                <th>الفرع</th>
+                <th>المبلغ (SDG)</th>
+                <th>التاريخ</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="purchasesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-expenses" class="tab-section">
+      <div class="card">
+        <h2>تسجيل مصروف تشغيلي</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>بند المصروف</label>
+            <input type="text" id="expTitle" placeholder="مثال: ترحيل بضاعة / كهرباء / إيجار" />
+          </div>
+          <div class="field">
+            <label>الفرع</label>
+            <select id="expBranch" class="branch-input"></select>
+          </div>
+          <div class="field">
+            <label>المبلغ (SDG)</label>
+            <input type="number" id="expAmount" min="0" placeholder="0" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addTransaction('expenses')">حفظ المصروف</button>
+      </div>
+
+      <div class="card">
+        <h2>سجل المصروفات</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>البند</th>
+                <th>الفرع</th>
+                <th>المبلغ (SDG)</th>
+                <th>التاريخ</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="expensesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-branches" class="tab-section">
+      <div class="card">
+        <h2>إضافة فرع جديد</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>اسم الفرع / المدينة</label>
+            <input type="text" id="newBranchName" placeholder="مثال: فرع مدني" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addBranch()">إضافة الفرع</button>
+      </div>
+
+      <div class="card">
+        <h2>ملخص أداء الفروع</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الفرع</th>
+                <th>المبيعات</th>
+                <th>المشتريات</th>
+                <th>المصروفات</th>
+                <th>قيمة المخزون</th>
+              </tr>
+            </thead>
+            <tbody id="branchesSummaryTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-reports" class="tab-section">
+      <div class="card">
+        <h2>ملخص التقرير المالي السريع (SDG)</h2>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>صافي التدفق (مبيعات - مشتريات ومصروفات)</span>
+            <strong id="repNet">0 SDG</strong>
+          </div>
+          <div class="kpi-card">
+            <span>إجمالي الأصول بالمخازن</span>
+            <strong id="repStock">0 SDG</strong>
+          </div>
+        </div>
+        <button class="btn btn-accent" onclick="exportCSV()">تصدير البيانات كملف Excel / CSV</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "yawahab_accounting_v1";
+
+    const DEFAULT_DATA = {
+      isDemo: true,
+      branches: ["بورتسودان", "الخرطوم - الستين", "المناقل", "عطبرة"],
+      inventory: [
+        { id: 1, name: "لوح شمسي 620W (بيانات تجريبية)", branch: "بورتسودان", qty: 40, cost: 240000 },
+        { id: 2, name: "إنفرتر هايبرد 6kW (بيانات تجريبية)", branch: "الخرطوم - الستين", qty: 12, cost: 1350000 },
+        { id: 3, name: "بطارية ليثيوم 5kWh (بيانات تجريبية)", branch: "المناقل", qty: 15, cost: 1850000 }
+      ],
+      sales: [
+        { id: 101, party: "عميل تجريبي 1", desc: "توريد وتركيب منظومة 6kW", branch: "بورتسودان", amount: 5200000, date: "2026-12-10" },
+        { id: 102, party: "عميل تجريبي 2", desc: "ألواح شمسية عدد 8", branch: "عطبرة", amount: 2300000, date: "2026-12-11" }
+      ],
+      purchases: [
+        { id: 201, party: "مورد تجريبي", desc: "دفعة كابلات وقواطع حماية", branch: "بورتسودان", amount: 1400000, date: "2026-12-09" }
+      ],
+      expenses: [
+        { id: 301, desc: "ترحيل ومناولة مخازن (تجريبي)", branch: "بورتسودان", amount: 180000, date: "2026-12-11" }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatSDG(num) {
+      return Number(num || 0).toLocaleString("en-US") + " SDG";
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function syncBranchSelectors() {
+      const globalSel = document.getElementById("globalBranchFilter");
+      const currentVal = globalSel.value || "الكل";
+      globalSel.innerHTML = `<option value="الكل">جميع الفروع</option>` +
+        state.branches.map(b => `<option value="${b}">${b}</option>`).join("");
+      if (state.branches.includes(currentVal) || currentVal === "الكل") {
+        globalSel.value = currentVal;
+      }
+
+      document.querySelectorAll(".branch-input").forEach(sel => {
+        const prev = sel.value;
+        sel.innerHTML = state.branches.map(b => `<option value="${b}">${b}</option>`).join("");
+        if (state.branches.includes(prev)) sel.value = prev;
+      });
+    }
+
+    function addInventory() {
+      const name = document.getElementById("invName").value.trim();
+      const branch = document.getElementById("invBranch").value;
+      const qty = parseFloat(document.getElementById("invQty").value) || 0;
+      const cost = parseFloat(document.getElementById("invCost").value) || 0;
+      if (!name) return alert("يرجى كتابة اسم الصنف");
+
+      state.inventory.unshift({ id: Date.now(), name, branch, qty, cost });
+      document.getElementById("invName").value = "";
+      saveState();
+      renderAll();
+    }
+
+    function addTransaction(type) {
+      const date = todayISO();
+      if (type === "sales") {
+        const party = document.getElementById("saleClient").value.trim() || "عميل عام";
+        const branch = document.getElementById("saleBranch").value;
+        const desc = document.getElementById("saleDesc").value.trim();
+        const amount = parseFloat(document.getElementById("saleAmount").value) || 0;
+        if (!desc || amount <= 0) return alert("أدخل البيان والمبلغ بشكل صحيح");
+        state.sales.unshift({ id: Date.now(), party, desc, branch, amount, date });
+        document.getElementById("saleClient").value = "";
+        document.getElementById("saleDesc").value = "";
+        document.getElementById("saleAmount").value = "";
+      } else if (type === "purchases") {
+        const party = document.getElementById("purSupplier").value.trim() || "مورد عام";
+        const branch = document.getElementById("purBranch").value;
+        const desc = document.getElementById("purDesc").value.trim();
+        const amount = parseFloat(document.getElementById("purAmount").value) || 0;
+        if (!desc || amount <= 0) return alert("أدخل البيان والمبلغ بشكل صحيح");
+        state.purchases.unshift({ id: Date.now(), party, desc, branch, amount, date });
+        document.getElementById("purSupplier").value = "";
+        document.getElementById("purDesc").value = "";
+        document.getElementById("purAmount").value = "";
+      } else if (type === "expenses") {
+        const desc = document.getElementById("expTitle").value.trim();
+        const branch = document.getElementById("expBranch").value;
+        const amount = parseFloat(document.getElementById("expAmount").value) || 0;
+        if (!desc || amount <= 0) return alert("أدخل بند المصروف والمبلغ");
+        state.expenses.unshift({ id: Date.now(), desc, branch, amount, date });
+        document.getElementById("expTitle").value = "";
+        document.getElementById("expAmount").value = "";
+      }
+      saveState();
+      renderAll();
+    }
+
+    function addBranch() {
+      const name = document.getElementById("newBranchName").value.trim();
+      if (!name) return alert("اكتب اسم الفرع");
+      if (state.branches.includes(name)) return alert("الفرع موجود بالفعل");
+      state.branches.push(name);
+      document.getElementById("newBranchName").value = "";
+      saveState();
+      renderAll();
+    }
+
+    function deleteItem(collection, id) {
+      state[collection] = state[collection].filter(item => item.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function resetDemoData() {
+      if (!confirm("هل تريد استعادة البيانات النموذجية الافتراضية؟")) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      syncBranchSelectors();
+      const filter = document.getElementById("globalBranchFilter").value;
+      const byBranch = item => filter === "الكل" || item.branch === filter;
+
+      const fSales = state.sales.filter(byBranch);
+      const fPurchases = state.purchases.filter(byBranch);
+      const fExpenses = state.expenses.filter(byBranch);
+      const fInventory = state.inventory.filter(byBranch);
+
+      const sumSales = fSales.reduce((s, x) => s + x.amount, 0);
+      const sumPurchases = fPurchases.reduce((s, x) => s + x.amount, 0);
+      const sumExpenses = fExpenses.reduce((s, x) => s + x.amount, 0);
+      const sumInventory = fInventory.reduce((s, x) => s + (x.qty * x.cost), 0);
+      const cashBalance = sumSales - (sumPurchases + sumExpenses);
+
+      document.getElementById("kpiSales").textContent = formatSDG(sumSales);
+      document.getElementById("kpiPurchases").textContent = formatSDG(sumPurchases);
+      document.getElementById("kpiExpenses").textContent = formatSDG(sumExpenses);
+      document.getElementById("kpiCash").textContent = formatSDG(cashBalance);
+      document.getElementById("kpiInventory").textContent = formatSDG(sumInventory);
+      document.getElementById("repNet").textContent = formatSDG(cashBalance);
+      document.getElementById("repStock").textContent = formatSDG(sumInventory);
+
+      const recent = [
+        ...fSales.map(x => ({ type: "مبيعات", desc: x.desc, branch: x.branch, amount: x.amount, date: x.date })),
+        ...fPurchases.map(x => ({ type: "مشتريات", desc: x.desc, branch: x.branch, amount: x.amount, date: x.date })),
+        ...fExpenses.map(x => ({ type: "مصروفات", desc: x.desc, branch: x.branch, amount: x.amount, date: x.date }))
+      ].slice(0, 8);
+
+      document.getElementById("recentTable").innerHTML = recent.map(r => `
+        <tr>
+          <td><span class="tag">${r.type}</span></td>
+          <td>${r.desc}</td>
+          <td>${r.branch}</td>
+          <td><strong>${formatSDG(r.amount)}</strong></td>
+          <td>${r.date}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">لا توجد عمليات مسجلة لهذا الفرع</td></tr>`;
+
+      document.getElementById("inventoryTable").innerHTML = fInventory.map(x => `
+        <tr>
+          <td>${x.name}</td>
+          <td>${x.branch}</td>
+          <td>${x.qty}</td>
+          <td>${formatSDG(x.cost)}</td>
+          <td><strong>${formatSDG(x.qty * x.cost)}</strong></td>
+          <td><button class="btn btn-danger" onclick="deleteItem('inventory', ${x.id})">حذف</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("salesTable").innerHTML = fSales.map(x => `
+        <tr>
+          <td>${x.party}</td>
+          <td>${x.desc}</td>
+          <td>${x.branch}</td>
+          <td><strong>${formatSDG(x.amount)}</strong></td>
+          <td>${x.date}</td>
+          <td><button class="btn btn-danger" onclick="deleteItem('sales', ${x.id})">حذف</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("purchasesTable").innerHTML = fPurchases.map(x => `
+        <tr>
+          <td>${x.party}</td>
+          <td>${x.desc}</td>
+          <td>${x.branch}</td>
+          <td><strong>${formatSDG(x.amount)}</strong></td>
+          <td>${x.date}</td>
+          <td><button class="btn btn-danger" onclick="deleteItem('purchases', ${x.id})">حذف</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("expensesTable").innerHTML = fExpenses.map(x => `
+        <tr>
+          <td>${x.desc}</td>
+          <td>${x.branch}</td>
+          <td><strong>${formatSDG(x.amount)}</strong></td>
+          <td>${x.date}</td>
+          <td><button class="btn btn-danger" onclick="deleteItem('expenses', ${x.id})">حذف</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("branchesSummaryTable").innerHTML = state.branches.map(b => {
+        const bs = state.sales.filter(x => x.branch === b).reduce((s, x) => s + x.amount, 0);
+        const bp = state.purchases.filter(x => x.branch === b).reduce((s, x) => s + x.amount, 0);
+        const be = state.expenses.filter(x => x.branch === b).reduce((s, x) => s + x.amount, 0);
+        const bi = state.inventory.filter(x => x.branch === b).reduce((s, x) => s + (x.qty * x.cost), 0);
+        return `
+          <tr>
+            <td><strong>${b}</strong></td>
+            <td>${formatSDG(bs)}</td>
+            <td>${formatSDG(bp)}</td>
+            <td>${formatSDG(be)}</td>
+            <td>${formatSDG(bi)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportCSV() {
+      const rows = [["النوع", "البيان", "الفرع", "المبلغ SDG", "التاريخ"]];
+      state.sales.forEach(x => rows.push(["مبيعات", x.desc, x.branch, x.amount, x.date]));
+      state.purchases.forEach(x => rows.push(["مشتريات", x.desc, x.branch, x.amount, x.date]));
+      state.expenses.forEach(x => rows.push(["مصروفات", x.desc, x.branch, x.amount, x.date]));
+      const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `YA-WAHAB-Report-${todayISO()}.csv`;
+      a.click();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
