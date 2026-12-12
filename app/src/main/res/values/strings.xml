@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">YA WAHAB ACCOUNTING</string>
+    <string name="company_name">YA WAHAB</string>
+    <string name="company_subtitle">يا وهاب للطاقة الشمسية</string>
+    <string name="currency_sdg">ج.س (SDG)</string>
+    <string name="currency_short">ج.س</string>
+    <string name="sample_data_badge">نسخة اختبارية</string>
+    <string name="sample_data_banner_title">نسخة اختبارية (TEST VERSION) — تخزين محلي</string>
+    <string name="sample_data_banner_desc">هذه نسخة اختبارية للتجربة على الهاتف. البيانات التي تدخلها تُحفظ محلياً على جهازك، والأرقام الابتدائية هي بيانات اختبارية.</string>
+    <string name="offline_ready_badge">تخزين محلي نشط (Room SQLite) • مهيأ للمزامنة السحابية لاحقاً</string>
+    <string name="nav_dashboard">لوحة التحكم</string>
+    <string name="nav_inventory">المخزون</string>
+    <string name="nav_sales">المبيعات</string>
+    <string name="nav_purchases">المشتريات</string>
+    <string name="nav_expenses">المصروفات</string>
+    <string name="nav_branches">الفروع</string>
+    <string name="nav_reports">التقارير</string>
+    <string name="nav_more">القائمة</string>
+    <string name="cd_open_menu">فتح قائمة التنقل</string>
+    <string name="cd_branch_selector">اختيار الفرع النشط</string>
+    <string name="cd_company_banner">خلفية شركة يا وهاب للطاقة الشمسية</string>
+</resources>
